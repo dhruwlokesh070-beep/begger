@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahindra Cars - Rise with Mahindra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <a href="pdf/file.pdf" download>Download PDF</a>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --mahindra-red: #E31837;
+            --mahindra-dark: #1A1A1A;
+            --mahindra-gray: #2C2C2C;
+            --mahindra-light: #F5F5F5;
+            --accent-gold: #D4AF37;
+            --white: #FFFFFF;
+            --gradient-dark: linear-gradient(135deg, #1A1A1A 0%, #2C2C2C 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--mahindra-dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-font {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .logo img {
+            width: 120px;
+            height: auto;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        
+        .logo img:hover {
+            transform: scale(1.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        /* Navigation */
+        
+        .myimage {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+        
+        .myimage:hover {
+            transform: scale(1.05);
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--mahindra-red);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--mahindra-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--mahindra-red);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--mahindra-red);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Hero Section */
+        
+        .hero {
+            height: 120vh;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%), url('https://auto.mahindra.com/on/demandware.static/-/Sites-mahindra-product-catalog/default/dw703e2a53/images/TH5D/hires/AX7L_StealthBlack_1366x443.png') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23E31837" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            animation: patternMove 20s linear infinite;
+        }
+        
+        @keyframes patternMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--mahindra-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+        }
+        
+        .btn-primary {
+            background: var(--mahindra-red);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(227, 24, 55, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: #c41230;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(227, 24, 55, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--mahindra-dark);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Section Styling */
+        
+        section {
+            padding: 5rem 5%;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--mahindra-red);
+        }
+        /* Car Grid */
+        
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .car-card {
+            background: var(--gradient-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .car-card:hover::before {
+            left: 100%;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--mahindra-red);
+            box-shadow: 0 20px 40px rgba(227, 24, 55, 0.2);
+        }
+        
+        .car-image {
+            height: 250px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+        
+        .car-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--mahindra-red);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .car-info {
+            padding: 1.5rem;
+        }
+        
+        .car-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        
+        .car-price {
+            color: var(--mahindra-red);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .car-specs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .car-specs span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .car-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+        }
+        /* Car Detail Page */
+        
+        .car-detail {
+            display: none;
+            padding-top: 80px;
+        }
+        
+        .detail-hero {
+            background: var(--gradient-dark);
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .detail-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .detail-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .detail-info h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-price {
+            font-size: 2rem;
+            color: var(--mahindra-red);
+            margin-bottom: 2rem;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--mahindra-red);
+        }
+        
+        .spec-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .features-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--mahindra-red);
+            font-weight: bold;
+        }
+        /* Comparison Section */
+        
+        .comparison-table {
+            overflow-x: auto;
+            background: var(--mahindra-gray);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: var(--mahindra-red);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .compare-check {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .compare-cross {
+            color: #f44336;
+        }
+        /* Booking Form */
+        
+        .booking-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--mahindra-red);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--mahindra-red);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background: #c41230;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(227, 24, 55, 0.4);
+        }
+        /* Footer */
+        
+        footer {
+            background: #0a0a0a;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 3px solid var(--mahindra-red);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--mahindra-red);
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .detail-hero {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Animations */
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        /* Loading Spinner */
+        
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--mahindra-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Success Message */
+        
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f44336;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo" onclick="showHome()">
+
+            <i class="fas fa-car-side"></i> MAHINDRA salesman car showroom
+            <img src="pdf\Gemini_Generated_Image_kchz03kchz03kchz.png" class="myimage" alt="My Image">
+        </a>
+
+
+        <ul class="nav-links">
+            <li><a href="#" onclick="showHome()">Home</a></li>
+            <li><a href="#models" onclick="showHome()">Models</a></li>
+            <li><a href="#comparison" onclick="showComparison()">Compare</a></li>
+            <li><a href="#book" onclick="showBooking()">Book Test Drive</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+
+    <!-- Home Page -->
+    <div id="home-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Rise with Mahindra</h1>
+                <p>Experience the Power of Indian Engineering</p>
+                <div class="cta-buttons">
+                    <a href="#models" class="btn btn-primary" onclick="scrollToModels()">Explore Models</a>
+                    <a href="#book" class="btn btn-secondary" onclick="showBooking()">Book Test Drive</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Models -->
+        <section id="models">
+            <div class="section-header">
+                <h2>Our Latest Models</h2>
+                <p>Discover our range of powerful SUVs and electric vehicles</p>
+            </div>
+            <div class="car-grid" id="car-grid">
+                <!-- Car cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Best Sellers -->
+        <section style="background: var(--mahindra-gray);">
+            <div class="section-header">
+                <h2>Best Sellers</h2>
+                <p>India's most loved SUVs</p>
+            </div>
+            <div class="car-grid" id="bestseller-grid">
+                <!-- Best seller cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section>
+            <div class="section-header">
+                <h2>Why Choose Mahindra</h2>
+            </div>
+            <div class="car-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="car-card" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: var(--mahindra-red); margin-bottom: 1rem;"></i>
+                    <h3>5-Star Safety</h3>
+                    <p>Global NCAP rated safety standards across our range</p>
+                </div>
+                <div class="car-card" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-bolt" style="font-size: 3rem; color: var(--mahindra-red); margin-bottom: 1rem;"></i>
+                    <h3>Powerful Performance</h3>
+                    <p>Best-in-class torque and horsepower</p>
+                </div>
+                <div class="car-card" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-leaf" style="font-size: 3rem; color: var(--mahindra-red); margin-bottom: 1rem;"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Electric and hybrid options for sustainable driving</p>
+                </div>
+                <div class="car-card" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-cogs" style="font-size: 3rem; color: var(--mahindra-red); margin-bottom: 1rem;"></i>
+                    <h3>Advanced Tech</h3>
+                    <p>Cutting-edge connectivity and driver assistance</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Car Detail Page -->
+    <div id="car-detail" class="car-detail">
+        <div class="detail-hero">
+            <div class="detail-image">
+                <img id="detail-img" src="" alt="Car Detail">
+            </div>
+            <div class="detail-info">
+                <h1 id="detail-name">Car Name</h1>
+                <div class="detail-price" id="detail-price">₹0.00 Lakh*</div>
+                <p id="detail-desc">Description goes here...</p>
+
+                <div class="specs-grid" id="specs-grid">
+                    <!-- Specs populated by JS -->
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem;">Key Features</h3>
+                <ul class="features-list" id="features-list">
+                    <!-- Features populated by JS -->
+                </ul>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="showBookingWithModel()">Book Test Drive</button>
+                    <button class="btn btn-secondary" onclick="showHome()" style="margin-left: 1rem;">Back to Models</button>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-header">
+                <h2>Detailed Specifications</h2>
+            </div>
+            <div class="comparison-table">
+                <table id="full-specs-table">
+                    <!-- Full specs table populated by JS -->
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Comparison Page -->
+    <div id="comparison-page" style="display: none; padding-top: 100px;">
+        <section>
+            <div class="section-header">
+                <h2>Compare Mahindra Models</h2>
+                <p>Find the perfect SUV for your needs</p>
+            </div>
+            <div class="comparison-table">
+                <table id="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Specification</th>
+                            <th>Thar</th>
+                            <th>Thar Roxx</th>
+                            <th>Scorpio-N</th>
+                            <th>Bolero</th>
+                            <th>XUV700</th>
+                            <th>XUV 3XO</th>
+                            <th>XUV400 EV</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-body">
+                        <!-- Comparison data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-secondary" onclick="showHome()">Back to Home</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking-page" class="booking-section" style="display: none;">
+        <div class="form-container">
+            <div class="section-header">
+                <h2>Book Your Test Drive</h2>
+                <p>Experience the Mahindra difference today</p>
+            </div>
+
+            <form id="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <select id="city" name="city" required>
+                            <option value="Lucknow">Jagdalpur</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="model">Preferred Model *</label>
+                        <select id="model" name="model" required>
+                            <option value="">Select Model</option>
+                            <option value="Thar">Mahindra Thar</option>
+                            <option value="Thar Roxx">Mahindra Thar Roxx</option>
+                            <option value="Scorpio-N">Mahindra Scorpio-N</option>
+                            <option value="Bolero">Mahindra Bolero</option>
+                            <option value="XUV700">Mahindra XUV700</option>
+                            <option value="XUV 3XO">Mahindra XUV 3XO</option>
+                            <option value="XUV400 EV">Mahindra XUV400 EV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date *</label>
+                        <input type="date" id="date" name="date" required min="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time Slot</label>
+                    <select id="time" name="time">
+                        <option value="">Select Time</option>
+                        <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                        <option value="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</option>
+                        <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                        <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Requirements</label>
+                    <input type="text" id="message" name="message" placeholder="Any specific requirements or questions...">
+                </div>
+
+                <div class="spinner" id="form-spinner"></div>
+                <div class="success-message" id="success-msg">
+                    <i class="fas fa-check-circle"></i> Booking request submitted successfully! Our team will contact you shortly.
+                </div>
+                <div class="error-message" id="error-msg">
+                    <i class="fas fa-exclamation-circle"></i> Please fill all required fields correctly.
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Booking Request</button>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-secondary" onclick="showHome()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="footer-content">
+            <h3 style="color: var(--mahindra-red); margin-bottom: 1rem;">MAHINDRA</h3>
+            <p>Rise with Mahindra - Built for Adventure, Engineered for Excellence</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">
+                © 2026 Mahindra & Mahindra Ltd. All rights reserved. | <a href="#" style="color: var(--mahindra-red);">Privacy Policy</a> | <a href="#" style="color: var(--mahindra-red);">Terms of Use</a>
+            </p>
+            <h3>Contact Us</h3>
+            <p>📞 Phone: +91 7067652396</p>
+            <p>📧 Email: lokeshnots@gmail.com</p>
+            <p>📍 Address: India</p>
+            <a href="https://instagram.com/yourusername" target="_blank">
+      @Lokesh_dhruw_05
+    </a>
+        </div>
+    </footer>
+
+    <script>
+        // Car Data
+        const carsData = {
+            'Thar': {
+                name: 'Mahindra Thar',
+                price: '₹11.25 - ₹17.20 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dwd6abf172/homepage/3XO-GST-Desktop-banner-1920x829-.jpg',
+                desc: 'The iconic off-roader reborn. Built for those who dare to explore the unexplored.',
+                engine: '2.0L mStallion TGDi / 2.2L mHawk',
+                power: '130-150 kW',
+                torque: '300-400 Nm',
+                mileage: '15.2 kmpl',
+                pdf: "pdf/Thar-Brochure-2025-NEW.pdf",
+                transmission: '6-speed MT/AT',
+                features: [
+                    '4x4 with low-range transfer case',
+                    'Convertible roof options',
+                    '18-inch alloy wheels',
+                    '7-inch touchscreen infotainment',
+                    'Cruise control',
+                    'Hill hold & descent control',
+                    'ABS with EBD',
+                    'Dual airbags'
+                ],
+                fullSpecs: {
+                    'Engine': '2.0L mStallion TGDi / 2.2L mHawk',
+                    'Displacement': '1997 cc / 2184 cc',
+                    'Max Power': '150 kW @ 5000 rpm / 130 kW @ 3750 rpm',
+                    'Max Torque': '380 Nm / 300 Nm',
+                    'Transmission': '6-speed Manual / Automatic',
+                    '4WD System': 'Shift-on-Fly 4x4',
+                    'Fuel Tank': '57 litres',
+                    'Ground Clearance': '226 mm',
+                    'Approach Angle': '41.8°',
+                    'Departure Angle': '36.8°',
+                    'Boot Space': 'null litres (convertible)',
+                    'Safety Rating': '4-Star Global NCAP'
+                }
+            },
+            'Thar Roxx': {
+                name: 'Mahindra Thar Roxx',
+                price: '₹12.99 - ₹26.89 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw252b5cf5/1920x829-Thar-star1.jpeg',
+                desc: 'The ultimate adventure SUV with enhanced capabilities and premium features.',
+                engine: '2.0L mStallion TGDi',
+                power: '130 kW',
+                torque: '380 Nm',
+                mileage: '14.5 kmpl',
+                pdf: 'THAR-ROXX-Brochure-Horizontal.pdf',
+                transmission: '6-speed MT/AT',
+
+                features: [
+                    'Enhanced off-road suspension',
+                    'Roof-mounted carrier',
+                    'Adventure package',
+                    'All-terrain tires',
+                    'Winch compatibility',
+                    'Snorkel ready',
+                    'Rear locker differential',
+                    'LED light bar mount'
+                ],
+                fullSpecs: {
+                    'Engine': '2.0L mStallion TGDi',
+                    'Displacement': '1997 cc',
+                    'Max Power': '130 kW @ 5000 rpm',
+                    'Max Torque': '380 Nm @ 1750-3000 rpm',
+                    'Transmission': '6-speed Manual / Automatic',
+                    '4WD System': 'Advanced 4x4 with rear diff lock',
+                    'Suspension': 'Heavy duty off-road tuned',
+                    'Winch Capacity': '4500 kg compatible',
+                    'Water Wading': '650 mm',
+                    'Approach Angle': '43°',
+                    'Departure Angle': '37°',
+                    'Breakover Angle': '24°'
+                }
+            },
+            'Scorpio-N': {
+                name: 'Mahindra Scorpio-N',
+                price: '₹13.85 - ₹24.54 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw3a4c8532/SCN/1st-KV-1920x829-Desktop-Banner.png',
+                desc: 'The Big Daddy of SUVs. Bold, powerful, and built for the bold.',
+                engine: '2.0L mStallion / 2.2L mHawk',
+                power: '149-152 kW',
+                torque: '370-450 Nm',
+                mileage: '14.5 kmpl',
+                pdf: 'Scorpio_Big_Daddy_Horizontal_Brochure.pdf',
+                transmission: '6-speed MT/AT / 4WD',
+                features: [
+                    '4WD with terrain modes',
+                    '8-inch touchscreen',
+                    'Sony 3D sound system',
+                    'Sunroof',
+                    '6 airbags',
+                    'ADAS features',
+                    '360-degree camera',
+                    'Wireless charging'
+                ],
+                fullSpecs: {
+                    'Engine': '2.0L mStallion TGDi / 2.2L mHawk',
+                    'Displacement': '1997 cc / 2184 cc',
+                    'Max Power': '149 kW / 152 kW',
+                    'Max Torque': '380 Nm / 450 Nm',
+                    'Transmission': '6-speed MT / 6-speed AT',
+                    '4WD System': '4XPLOR with terrain modes',
+                    'Seating': '6/7 seater options',
+                    'Infotainment': '8-inch with Android Auto/Apple CarPlay',
+                    'Sound System': 'Sony 12-speaker 3D audio',
+                    'Safety': '6 airbags, ABS, ESC, TPMS',
+                    'ADAS': 'Adaptive cruise, lane keep, emergency braking',
+                    'Ground Clearance': '187 mm'
+                }
+            },
+            'Bolero': {
+                name: 'Mahindra Bolero B8',
+                price: '₹9.79 - ₹10.91 Lakh',
+                image: 'https://img.gaadicdn.com/images/car-images/large/Mahindra/Bolero/10754/1760013521659/STEALTH-BLACK_282828.jpg',
+                desc: 'The rugged workhorse. Reliable, tough, and built for India.',
+                engine: '1.5L mHawk75',
+                power: '55 kW',
+                torque: '210 Nm',
+                mileage: '16.7 kmpl',
+                pdf: '3rd-Nov_BoleroClassic-Brochur.pdf',
+                transmission: '5-speed MT',
+                features: [
+                    'Micro-hybrid technology',
+                    'ABS with EBD',
+                    'Driver airbag',
+                    'Digital instrument cluster',
+                    'Power steering',
+                    'Front power windows',
+                    'Remote key entry',
+                    '12V charging socket'
+                ],
+                fullSpecs: {
+                    'Engine': '1.5L mHawk75 D75',
+                    'Displacement': '1493 cc',
+                    'Max Power': '55 kW @ 3600 rpm',
+                    'Max Torque': '210 Nm @ 1600-2200 rpm',
+                    'Transmission': '5-speed Manual',
+                    'Drivetrain': 'RWD',
+                    'Fuel Efficiency': '16.7 kmpl',
+                    'Ground Clearance': '183 mm',
+                    'Turning Radius': '5.35 m',
+                    'Boot Space': '384 litres',
+                    'Fuel Tank': '60 litres',
+                    'Seating Capacity': '7 seats',
+                    'Safety': 'ABS, EBD, Driver airbag'
+                }
+            },
+            'XUV700': {
+                name: 'Mahindra XUV700',
+                price: '₹14.03 - ₹26.57 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dwe3d9c4de/XUV-7XO/images/desktop/BookingOpenBanner_desktop.jpg',
+                desc: 'The futuristic SUV with cutting-edge technology and premium comfort.',
+                engine: '2.0L mStallion / 2.2L mHawk',
+                power: '149-152 kW',
+                torque: '380-450 Nm',
+                mileage: '13.5 kmpl',
+                pdf: '25-04-AUTO-12325807-2WX1-H-DESKTOP-BROCHURE-R6.pdf',
+                transmission: '6-speed MT/AT / AWD',
+                features: [
+                    'AdrenoX connected car tech',
+                    'Dual 10.25-inch screens',
+                    'Level 2 ADAS',
+                    'Panoramic sunroof',
+                    'AWD with terrain modes',
+                    'Personalized safety alerts',
+                    'Amazon Alexa built-in',
+                    'Wireless Android Auto/Apple CarPlay'
+                ],
+                fullSpecs: {
+                    'Engine': '2.0L mStallion TGDi / 2.2L mHawk',
+                    'Displacement': '1997 cc / 2184 cc',
+                    'Max Power': '149 kW / 152 kW',
+                    'Max Torque': '380 Nm / 450 Nm',
+                    'Transmission': '6-speed MT / 6-speed AT',
+                    'Drivetrain': 'FWD / AWD',
+                    'Infotainment': 'Dual 10.25" HD screens',
+                    'ADAS': 'Level 2 autonomous features',
+                    'Airbags': '7 airbags',
+                    'Sunroof': 'Panoramic skyroof',
+                    'Seating': '5/7 seater options',
+                    'Connected Tech': 'AdrenoX with 60+ features',
+                    'Sound System': 'Sony 3D audio'
+                }
+            },
+            'XUV 3XO': {
+                name: 'Mahindra XUV 3XO',
+                price: '₹7.49 - ₹15.49 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw70ae4c63/press-release/3XO-PR-Mahindra.jpg',
+                desc: 'The compact SUV that punches above its weight. Style meets substance.',
+                engine: '1.2L TGDi / 1.5L diesel',
+                power: '81-96 kW',
+                torque: '200-300 Nm',
+                mileage: '18.5 kmpl',
+                pdf: 'XUV3XO_REVX_Brochure.pdf',
+                transmission: '6-speed MT/AT',
+                features: [
+                    'Dual-zone climate control',
+                    'Sunroof',
+                    '7-inch touchscreen',
+                    'Cruise control',
+                    'Rear parking camera',
+                    '6 airbags',
+                    'LED DRLs',
+                    '17-inch diamond-cut alloys'
+                ],
+                fullSpecs: {
+                    'Engine': '1.2L mStallion TGDi / 1.5L diesel',
+                    'Displacement': '1197 cc / 1498 cc',
+                    'Max Power': '81 kW / 86 kW',
+                    'Max Torque': '200 Nm / 300 Nm',
+                    'Transmission': '6-speed MT / 6-speed AT',
+                    'Mileage': '18.5 kmpl (petrol) / 20.0 kmpl (diesel)',
+                    'Ground Clearance': '180 mm',
+                    'Boot Space': '295 litres',
+                    'Infotainment': '7-inch with Android Auto/Apple CarPlay',
+                    'Safety': '6 airbags, ABS, EBD, ESP',
+                    'Sunroof': 'Electric sunroof',
+                    'Wheels': '17-inch diamond cut alloys'
+                }
+            },
+            'XUV400 EV': {
+                name: 'Mahindra XUV400 EV',
+                price: '₹15.49 - ₹17.79 Lakh',
+                image: 'https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw3f708474/mahindraelectricimagesnew/xuv400images/xuv-features/xuv400_GCNP_Desktop_banner.jpg?x=y',
+                desc: 'The electric revolution. Zero emissions, maximum thrill.',
+                engine: 'Electric Motor',
+                power: '150 kW',
+                torque: '310 Nm',
+                mileage: '456 km (MIDC)',
+                transmission: 'Single-speed automatic',
+                features: [
+                    '456 km range (MIDC)',
+                    '0-100 km/h in 8.3 seconds',
+                    'Fast charging 50kW DC',
+                    '7-inch digital cluster',
+                    'Sunroof',
+                    '6 airbags',
+                    'Regenerative braking',
+                    'Connected EV tech'
+                ],
+                fullSpecs: {
+                    'Motor Type': 'Permanent Magnet Synchronous Motor',
+                    'Max Power': '150 kW (201 hp)',
+                    'Max Torque': '310 Nm',
+                    'Battery Capacity': '39.4 kWh',
+                    'Range (MIDC)': '456 km',
+                    'Charging AC': '7.2 kW (0-100% in 6.5 hours)',
+                    'Charging DC': '50 kW (0-80% in 50 minutes)',
+                    'Acceleration': '0-100 km/h in 8.3s',
+                    'Top Speed': '150 km/h',
+                    'Regenerative Levels': '3 modes',
+                    'Infotainment': '7-inch with connected EV features',
+                    'Safety': '6 airbags, ESP, ABS, EBD',
+                    'Boot Space': '378 litres'
+                }
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateCarGrid();
+            populateBestSellers();
+            populateComparisonTable();
+            setMinDate();
+        });
+
+        function populateCarGrid() {
+            const grid = document.getElementById('car-grid');
+            const models = ['Thar', 'Thar Roxx', 'Scorpio-N', 'XUV700', 'XUV 3XO', 'XUV400 EV'];
+
+            grid.innerHTML = models.map(model => {
+                const car = carsData[model];
+                return `
+                    <div class="car-card" onclick="showCarDetail('${model}')">
+                        <div class="car-image">
+                            <img src="${car.image}" alt="${car.name}">
+                            <span class="car-badge">New</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>${car.name}</h3>
+                            <div class="car-price">${car.price}</div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-engine"></i> ${car.engine}</span>
+                                <span><i class="fas fa-gas-pump"></i> ${car.mileage}</span>
+                                 <span><i class="fas fa-gas-pump"></i> ${car.pdf}</span>
+                            </div>
+                            <div class="car-actions">
+                                <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); showBookingWithModel('${model}')">Book Test Drive</button>
+                                <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); showCarDetail('${model}')">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateBestSellers() {
+            const grid = document.getElementById('bestseller-grid');
+            const models = ['Scorpio-N', 'Thar', 'Bolero', 'XUV700'];
+
+            grid.innerHTML = models.map(model => {
+                const car = carsData[model];
+                return `
+                    <div class="car-card" onclick="showCarDetail('${model}')">
+                        <div class="car-image">
+                            <img src="${car.image}" alt="${car.name}">
+                            <span class="car-badge" style="background: var(--accent-gold);">Best Seller</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>${car.name}</h3>
+                            <div class="car-price">${car.price}</div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-engine"></i> ${car.engine}</span>
+                                <span><i class="fas fa-gas-pump"></i> ${car.mileage}</span>
+                                <span><i class="fas fa-gas-pump"></i> ${car.pdf}</span>
+                               
+                            </div>
+                            
+                            <div class="car-actions">
+                                <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); showBookingWithModel('${model}')">Book Test Drive</button>
+                                <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); showCarDetail('${model}')">View Details</button>
+                            </div>
+                            
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showCarDetail(model) {
+            const car = carsData[model];
+            if (!car) return;
+
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('comparison-page').style.display = 'none';
+            document.getElementById('booking-page').style.display = 'none';
+            document.getElementById('car-detail').style.display = 'block';
+            document.getElementById('main-footer').style.display = 'block';
+
+            document.getElementById('detail-img').src = car.image;
+            document.getElementById('detail-name').textContent = car.name;
+            document.getElementById('detail-price').textContent = car.price + '*';
+            document.getElementById('detail-desc').textContent = car.desc;
+
+            // Populate specs grid
+            const specsGrid = document.getElementById('specs-grid');
+            specsGrid.innerHTML = `
+                <div class="spec-item">
+                    <div class="spec-label">Engine</div>
+                    <div class="spec-value">${car.engine}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Power</div>
+                    <div class="spec-value">${car.power}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Torque</div>
+                    <div class="spec-value">${car.torque}</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Mileage</div>
+                    <div class="spec-value">${car.mileage}</div>
+                </div>
+                 <div class="spec-item">
+                <div class="spec-label">PDF</div>
+                <div class="spec-value">
+                <a href="${car.pdf}" target="_blank" download>
+                <i class="fas fa-file-pdf"></i> Download Brochure
+                </a>
+                </div>
+                </div>
+             
+                 `;
+
+            // Populate features
+            const featuresList = document.getElementById('features-list');
+            featuresList.innerHTML = car.features.map(f => `<li>${f}</li>`).join('');
+
+            // Populate full specs table
+            const fullSpecsTable = document.getElementById('full-specs-table');
+            fullSpecsTable.innerHTML = Object.entries(car.fullSpecs).map(([key, value]) => `
+                <tr>
+                    <td style="font-weight: 600; width: 30%;">${key}</td>
+                    <td>${value}</td>
+                </tr>
+            `).join('');
+
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('car-detail').style.display = 'none';
+            document.getElementById('comparison-page').style.display = 'none';
+            document.getElementById('booking-page').style.display = 'none';
+            document.getElementById('main-footer').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showComparison() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('car-detail').style.display = 'none';
+            document.getElementById('comparison-page').style.display = 'block';
+            document.getElementById('booking-page').style.display = 'none';
+            document.getElementById('main-footer').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showBooking() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('car-detail').style.display = 'none';
+            document.getElementById('comparison-page').style.display = 'none';
+            document.getElementById('booking-page').style.display = 'block';
+            document.getElementById('main-footer').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function showBookingWithModel(model) {
+            showBooking();
+            if (model) {
+                document.getElementById('model').value = model;
+            }
+        }
+
+        function populateComparisonTable() {
+            const tbody = document.getElementById('comparison-body');
+            const models = ['Thar', 'Thar Roxx', 'Scorpio-N', 'Bolero', 'XUV700', 'XUV 3XO', 'XUV400 EV'];
+
+            const specs = [{
+                name: 'Price Range',
+                key: 'price'
+            }, {
+                name: 'Engine',
+                key: 'engine'
+            }, {
+                name: 'Power',
+                key: 'power'
+            }, {
+                name: 'Torque',
+                key: 'torque'
+            }, {
+                name: 'Mileage/Range',
+                key: 'mileage'
+            }, {
+                name: 'Transmission',
+                key: 'transmission'
+            }, {
+                name: '4WD/AWD',
+                key: null,
+                check: (m) => ['Thar', 'Thar Roxx', 'Scorpio-N', 'XUV700'].includes(m)
+            }, {
+                name: 'Sunroof',
+                key: null,
+                check: (m) => ['Scorpio-N', 'XUV700', 'XUV 3XO', 'XUV400 EV'].includes(m)
+            }, {
+                name: 'ADAS Features',
+                key: null,
+                check: (m) => ['Scorpio-N', 'XUV700'].includes(m)
+            }, {
+                name: 'Electric',
+                key: null,
+                check: (m) => m === 'XUV400 EV'
+            }];
+
+            tbody.innerHTML = specs.map(spec => `
+                <tr>
+                    <td style="font-weight: 600;">${spec.name}</td>
+                    ${models.map(m => {
+                        if (spec.key) {
+                            return `<td>${carsData[m][spec.key]}</td>`;
+                        } else {
+                            return `<td class="${spec.check(m) ? 'compare-check' : 'compare-cross'}">${spec.check(m) ? '✓' : '✗'}</td>`;
+                        }
+                    }).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+        }
+
+        // Form Handling
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const spinner = document.getElementById('form-spinner');
+            const successMsg = document.getElementById('success-msg');
+            const errorMsg = document.getElementById('error-msg');
+            
+            // Reset messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            // Validate
+            const name = document.getElementById('name').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const city = document.getElementById('city').value;
+            const model = document.getElementById('model').value;
+            const date = document.getElementById('date').value;
+            
+            if (!name || !mobile || !city || !model || !date) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                errorMsg.textContent = 'Please enter a valid 10-digit mobile number';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            
+            // Show spinner
+            spinner.style.display = 'block';
+            
+            // Simulate API call
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                successMsg.style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                setMinDate();
+                
+                // Scroll to success message
+                successMsg.scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        });
+
+        function scrollToModels() {
+            document.getElementById('models').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--mahindra-dark)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+            navLinks.style.borderTop = '2px solid var(--mahindra-red)';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
